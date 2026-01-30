@@ -1,20 +1,21 @@
+// src/router/index.js
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+
+import MostrarTodos from '@/views/MostrarTodos.vue'
+import MostrarPorId from '@/views/MostrarPorId.vue'
+import GuardarEstudiante from '@/views/GuardarEstudiante.vue'
+import ActualizarEstudiante from '@/views/ActualizarEstudiante.vue'
+import ActualizarParcial from '@/views/ActualizarParcial.vue'
+import BorrarEstudiante from '@/views/BorrarEstudiante.vue'
 
 const routes = [
-  {
-    path: '/',
-    name: 'home',
-    component: HomeView
-  },
-  {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
-  }
+  { path: '/', redirect: '/mostrar-todos' },
+  { path: '/mostrar-todos', component: MostrarTodos },
+  { path: '/mostrar-por-id', component: MostrarPorId },
+  { path: '/guardar', component: GuardarEstudiante },
+  { path: '/actualizar', component: ActualizarEstudiante },
+  { path: '/actualizar-parcial', component: ActualizarParcial },
+  { path: '/borrar', component: BorrarEstudiante }
 ]
 
 const router = createRouter({
